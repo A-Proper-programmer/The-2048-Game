@@ -57,7 +57,7 @@ class Game:
                 else: 
                     merged = False
                 last += 1
-        if dir == "l": self.board_log += ["l"]
+        if dir == "l" and not chk: self.board_log += ["l"]
         return not prev_board == self.board
 
     # Use move_left, by rotating the board
@@ -65,14 +65,14 @@ class Game:
         self.board = [i[::-1] for i in self.board]
         moved = self.move_left(dir, chk)
         self.board = [i[::-1] for i in self.board]
-        if dir == "r": self.board_log += ["r"]
+        if dir == "r" and not chk: self.board_log += ["r"]
         return moved
 
     def move_up(self, dir, chk=False):
         self.board = [list(col) for col in zip(*self.board)]
         moved = self.move_left(dir, chk)
         self.board = [list(col) for col in zip(*self.board)]
-        if dir == "u": self.board_log += ["u"]
+        if dir == "u" and not chk: self.board_log += ["u"]
         return moved
 
     # Use reverse of move_up
@@ -80,7 +80,7 @@ class Game:
         self.board = self.board[::-1]
         moved = self.move_up(dir, chk)
         self.board = self.board[::-1]
-        if dir == "d": self.board_log += ["d"]
+        if dir == "d" and not chk: self.board_log += ["d"]
         return moved
 
     def get_input_tui(self, overwrite=True):
