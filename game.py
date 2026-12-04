@@ -2,14 +2,17 @@ import random as r
 from itertools import product
 
 class Game:
-    def __init__(self,rows=4, columns=4, score=0):
+    def __init__(self,rows=4, columns=4, score=0, board=[]):
         self.score = score
         self.rows = rows
         self.columns = columns
         self.board = [[0]*columns for _ in range(rows)]
         self.board_log = []
-        self.add_block()
-        self.add_block()
+        if not board:
+            self.add_block()
+            self.add_block()
+        else:
+            self.board = board
 
     def print_board(self):
         max_len = len(str(max(n for row in self.board for n in row)))
