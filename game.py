@@ -27,13 +27,21 @@ class Game:
 
     def check_game_over(self):
         prev_board = [i[:] for i in self.board]
+
         self.move_left("l", True)
-        self.move_right("r", True)
-        self.move_up("u", True)
-        self.move_down("d", True)
-        condition = prev_board == self.board
+        cond_l = prev_board == self.board
         self.board = [i[:] for i in prev_board]
-        return condition
+        self.move_up("u", True)
+        cond_u = prev_board == self.board
+        self.board = [i[:] for i in prev_board]
+        self.move_right("r", True)
+        cond_r = prev_board == self.board
+        self.board = [i[:] for i in prev_board]
+        self.move_down("d", True)
+        cond_d = prev_board == self.board
+        self.board = [i[:] for i in prev_board]
+
+        return cond_l, cond_r, cond_u, cond_d
 
     def move_left(self, dir, chk=False):
         prev_board = [i[:] for i in self.board]
@@ -127,7 +135,7 @@ def display_gui():
 
     n = Game()
     running = True
-    while (not n.check_game_over()) and running:
+    while (4-sum(n.check_game_over())) and running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -171,12 +179,12 @@ if __name__=="__main__":
     if ui_choice == "TUI":
         n = Game()
         print("\nw -> up | a -> left | s -> down | d right")
-        while not n.check_game_over():
+        while (4-sum(n.check_game_over())):
             n.print_board()
             n.get_input_tui()
         print()
-        print(*n.game, sep="\n")
-        print("Your score was ", n.score, "!!", sep=0)
+        print(*n.board, sep="\n")
+        print("Your score was ", n.score, "!!", sep="")
 
     elif ui_choice == "GUI":
         display_gui()
